@@ -450,3 +450,49 @@ test('first-time visitor gets shared fallback on API failure and keeps the origi
   } finally {globalThis.fetch=originalFetch;delete globalThis.window;delete globalThis.localStorage;}
 });
 
+
+test('robots excludes Cloudflare-managed endpoints without blocking portfolio routes', async () => {
+  const robots = await readFile('dist/robots.txt', 'utf8');
+  assert.match(robots, /^User-agent: \*\r?\nAllow: \/\r?\nDisallow: \/cdn-cgi\/\r?\n/m);
+  assert.deepEqual([...robots.matchAll(/^Disallow:\s*(\S+)/gm)].map(match => match[1]), ['/cdn-cgi/']);
+  assert.match(robots, /^Sitemap: https:\/\/rittikraushan\.xyz\/sitemap\.xml\s*$/m);
+});
+
+test('footer labels distinguish dedicated pages from home section navigation', async () => {
+  for (const route of Object.keys(routes)) {
+    const html = await readFile(route === '/' ? 'dist/index.html' : `dist${route}/index.html`, 'utf8');
+    const footer = html.match(/<nav[^>]*aria-label="More portfolio pages"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(footer, `Missing footer navigation on ${route}`);
+    for (const [path, label] of [['experience', 'All experience'], ['certificates', 'All certificates'], ['projects', 'All projects'], ['open-source', 'Open source']]) {
+      assert.match(footer, new RegExp(`<a href="/${path}">${label}</a>`));
+    }
+  }
+});
+
+test('accordion locations keep full text contrast and rendered images have explicit alt attributes', async () => {
+  const css = await readFile('src/index.css', 'utf8');
+  const luminance = hex => {
+    const rgb = hex.match(/../g).map(value => parseInt(value, 16) / 255);
+    const linear = rgb.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+  };
+  for (const selector of [':root', '.dark']) {
+    const tokens = css.slice(css.indexOf(`${selector} {`)).match(/^[^{]+\{([^}]+)\}/)?.[1];
+    assert.ok(tokens, `Missing ${selector} theme`);
+    const foreground = tokens.match(/--muted-foreground:\s*#([0-9a-f]{6});/i)?.[1];
+    const background = tokens.match(/--card:\s*#([0-9a-f]{6});/i)?.[1];
+    assert.ok(foreground && background, `Missing accordion color tokens in ${selector}`);
+    const [darker, lighter] = [luminance(foreground), luminance(background)].sort((a, b) => a - b);
+    assert.ok((lighter + 0.05) / (darker + 0.05) >= 4.5, `Insufficient normal text contrast in ${selector}`);
+  }
+  for (const route of Object.keys(routes)) {
+    const html = await readFile(route === '/' ? 'dist/index.html' : `dist${route}/index.html`, 'utf8');
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/gi)) {
+      assert.match(tag, /\salt="[^"]*"/i, `Missing alt attribute in ${route}: ${tag}`);
+    }
+    if (['/', '/experience', '/certificates'].includes(route)) {
+      assert.doesNotMatch(html, /text-muted-foreground\/75/);
+      assert.match(html, /class="[^"]*tabular-nums text-muted-foreground sm:text-xs"><span>[^<]*<\/span><span>[^<]+<\/span>/);
+    }
+  }
+});

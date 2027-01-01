@@ -49,7 +49,12 @@ export function Footer({ footerRef }: { footerRef?: React.Ref<HTMLElement> }) {
             </a>
             .
           </p>
-          <nav aria-label="More portfolio pages" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs"><a href="/experience">Experience</a><a href="/open-source">Open source</a><a href="/certificates">Certificates</a><a href="/projects">Projects</a></nav>
+          <nav aria-label="More portfolio pages" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs">
+            <a href="/experience">All experience</a>
+            <a href="/open-source">Open source</a>
+            <a href="/certificates">All certificates</a>
+            <a href="/projects">All projects</a>
+          </nav>
           <a href={`mailto:${PROFILE.email}`} className="text-sm font-medium underline underline-offset-4">Contact me</a>
           <p className="font-mono text-[11px] tracking-wide text-stone-500 dark:text-stone-400">
             © {CURRENT_YEAR} {PROFILE.name} · All rights reserved

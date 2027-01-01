@@ -66,7 +66,7 @@ function AccordionItem({
         <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
           <div className="flex flex-col text-left font-mono text-[11px] tabular-nums text-muted-foreground sm:text-xs">
             <span>{entry.dateRange}</span>
-            <span className="text-muted-foreground/75">{entry.location}</span>
+            <span>{entry.location}</span>
           </div>
 
           <div className="flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors">

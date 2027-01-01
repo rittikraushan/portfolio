@@ -465,3 +465,11 @@ export const MERGED_PRS: HardcodedPr[] = [
     note: "Change included by maintainers in #161",
   },
 ];
+
+const mergedCount = MERGED_PRS.filter(pr => pr.status !== "closed-accepted").length;
+
+export const OSS_COUNTS = {
+  merged: mergedCount,
+  accepted: MERGED_PRS.length - mergedCount,
+  repositories: new Set(MERGED_PRS.map(pr => pr.repo)).size,
+};

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { CERTIFICATIONS, PROFILE, PROJECTS } from "../data/portfolio";
-import { MERGED_PRS } from "../data/openSource";
+import { OSS_COUNTS } from "../data/openSource";
 
 export const BASE_URL = "https://rittikraushan.xyz";
 export const OG_IMAGE = `${BASE_URL}/images/og-image.png`;
@@ -13,9 +13,7 @@ export interface RouteSeoConfig {
   breadcrumbName?: string;
 }
 
-const mergedCount = MERGED_PRS.filter(p => p.status !== "closed-accepted").length;
-const acceptedCount = MERGED_PRS.length - mergedCount;
-const repoCount = new Set(MERGED_PRS.map(p => p.repo)).size;
+const { merged: mergedCount, accepted: acceptedCount, repositories: repoCount } = OSS_COUNTS;
 export function getRouteConfig(cleanPath: string): RouteSeoConfig {
   switch (cleanPath) {
     case "/":
@@ -37,7 +35,7 @@ export function getRouteConfig(cleanPath: string): RouteSeoConfig {
       };
     case "/open-source":
       return {
-        title: "Merged Open Source Pull Requests (22 Merged) — Rittik Raushan",
+        title: `Merged Open Source Pull Requests (${mergedCount} Merged) — Rittik Raushan`,
         description:
           `${mergedCount} merged PRs and ${acceptedCount} fixes accepted through other pull requests across ${repoCount} repositories including OpenCV, Pydantic, calibre, OpenSCAD, Google Benchmark, OR-Tools, LangBot, and beets.`,
         canonical: `${BASE_URL}/open-source`,

@@ -94,6 +94,8 @@ Supported routes are `/`, `/experience`, `/open-source`, `/certificates`, and `/
 
 ## Pull requests and code review
 
+Make repository updates on a dedicated branch and submit them through a pull request targeting `main`. Never commit or push changes directly to `main`. If branch creation is unavailable, keep the changes uncommitted and provide the maintainer with the branch and PR commands. Obtain the maintainer's approval before committing or pushing changes, and leave merging to the maintainer.
+
 Keep pull requests focused and describe the problem, proposed change, impact, and verification performed. Update tests when behavior changes; update documentation when commands, architecture, or deployment expectations change.
 
 When reviewing a PR:

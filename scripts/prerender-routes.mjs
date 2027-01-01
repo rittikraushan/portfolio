@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { OSS_COUNTS } from "../src/data/openSource.ts";
 const dist = resolve("dist");
 const { render, getRouteConfig, buildRouteJsonLd, OG_IMAGE } = await import(pathToFileURL(resolve("node_modules/.cache/portfolio-ssr/entry-server.js")).href);
 const routes = ["/", "/experience", "/open-source", "/certificates", "/projects", "/404"];
@@ -27,3 +28,8 @@ for (const route of routes) {
 
 // Generate crawler discovery URLs from the same list as static route generation.
 await writeFile(resolve(dist, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + routes.filter(route => route !== "/404").map(route => '  <url><loc>' + esc(getRouteConfig(route).canonical) + '</loc></url>').join('\n') + '\n</urlset>\n', 'utf8');
+
+// Keep crawler-facing contribution counts in sync with the curated PR list.
+const llmsTemplate = await readFile(new URL("./llms.template.txt", import.meta.url), "utf8");
+const llms = llmsTemplate.replace(/\{\{(merged|accepted|repositories)\}\}/g, (_, key) => String(OSS_COUNTS[key]));
+await writeFile(resolve(dist, "llms.txt"), llms, "utf8");

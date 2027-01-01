@@ -1,6 +1,6 @@
 # Rittik Raushan
 
-> Open-source contributor (22 merged pull requests and 2 fixes accepted through other pull requests across 16 repositories), Python & AI/ML developer, and B.Tech CSE (AI & ML) student at CGC University, Mohali, India.
+> Open-source contributor ({{merged}} merged pull requests and {{accepted}} fixes accepted through other pull requests across {{repositories}} repositories), Python & AI/ML developer, and B.Tech CSE (AI & ML) student at CGC University, Mohali, India.
 
 - Website: https://rittikraushan.xyz/
 - GitHub: https://github.com/rittikraushan
@@ -10,7 +10,7 @@
 ## Primary Pages
 - [Home](https://rittikraushan.xyz/): Identity, skills & tools, experience overview, featured projects, live GitHub contribution activity.
 - [Experience](https://rittikraushan.xyz/experience): Open-source contributor work and B.Tech CSE (AI & ML) education at CGC University, Mohali (2026–2030 Expected).
-- [Merged Pull Requests](https://rittikraushan.xyz/open-source): 22 merged PRs and 2 fixes accepted through other pull requests across organizations including Google (Benchmark, OR-Tools, Google Labs), OpenCV, Pydantic, calibre, OpenSCAD, beetbox (beets), and LangBot.
+- [Merged Pull Requests](https://rittikraushan.xyz/open-source): {{merged}} merged PRs and {{accepted}} fixes accepted through other pull requests across organizations including Google (Benchmark, OR-Tools, Google Labs), OpenCV, Pydantic, calibre, OpenSCAD, beetbox (beets), and LangBot.
 - [Courses & Certificates](https://rittikraushan.xyz/certificates): FutureSkills Prime / Nasscom Exploratory Data Analysis (Gold, 93/100, NSQF Level 5), Infosys Springboard (Introduction to Data Science, Next Gen Technologies), Jio Institute AI Foundation Course.
 - [Projects](https://rittikraushan.xyz/projects): GitHub DevTools, GaanaBazaar, and Personal Portfolio.
 

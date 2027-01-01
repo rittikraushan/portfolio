@@ -322,6 +322,27 @@ test('open source summary is evergreen and exposes the curated update date', asy
   assert.doesNotMatch(html, /merged PRs in December 2026|Dec 4-25, 2026: Merged and accepted changes/);
 });
 
+test('SEO metadata and llms.txt share the curated open-source counts', async () => {
+  const { MERGED_PRS } = await import('../src/data/openSource.ts');
+  const merged = MERGED_PRS.filter(pr => pr.status !== 'closed-accepted').length;
+  const accepted = MERGED_PRS.length - merged;
+  const repositories = new Set(MERGED_PRS.map(pr => pr.repo)).size;
+  const home = await readFile('dist/index.html', 'utf8');
+  const description = `Rittik Raushan is an open-source contributor with ${merged} merged pull requests, building Python and web tools while studying computer science (AI and ML).`;
+  for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+    assert.ok(home.includes(`<meta ${tag} content="${description}"`), `Incorrect ${tag}`);
+  }
+  const oss = await readFile('dist/open-source/index.html', 'utf8');
+  const title = `Merged Open Source Pull Requests (${merged} Merged) — Rittik Raushan`;
+  assert.ok(oss.includes(`<title>${title}</title>`));
+  assert.ok(oss.includes(`<meta property="og:title" content="${title}"`));
+  assert.ok(oss.includes(`<meta name="twitter:title" content="${title}"`));
+  const llms = await readFile('dist/llms.txt', 'utf8');
+  assert.ok(llms.includes(`${merged} merged pull requests and ${accepted} fixes accepted through other pull requests across ${repositories} repositories`));
+  assert.ok(llms.includes(`${merged} merged PRs and ${accepted} fixes accepted through other pull requests`));
+  assert.doesNotMatch(llms, /\{\{(?:merged|accepted|repositories)\}\}/);
+});
+
 test('GitHub achievements use bundled WebP images instead of superseded PNGs', async () => {
   const { GITHUB_ACHIEVEMENTS } = await import('../src/data/openSource.ts');
   const html = await readFile('dist/open-source/index.html', 'utf8');

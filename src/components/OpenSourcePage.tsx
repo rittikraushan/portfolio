@@ -10,6 +10,7 @@ import {
   GITHUB_ACHIEVEMENTS,
   MAINTAINER_QUOTES,
   MERGED_PRS,
+  OSS_COUNTS,
   OSS_SUMMARY,
   type HardcodedPr,
 } from "../data/openSource";
@@ -195,11 +196,6 @@ export function OpenSourcePage({ onBackHome }: OpenSourcePageProps) {
   const [langFilter, setLangFilter] = useState<LangFilter>("All");
   const [repoStars, setRepoStars] = useState<Record<string, number>>({});
 
-  const uniqueRepos = useMemo(
-    () => Array.from(new Set(MERGED_PRS.map((pr) => pr.repo))),
-    []
-  );
-
   useEffect(() => {
     let active = true;
     fetch("/stars.json")
@@ -217,11 +213,7 @@ export function OpenSourcePage({ onBackHome }: OpenSourcePageProps) {
     };
   }, []);
 
-  const mergedPrsCount = MERGED_PRS.filter(
-    (pr) => pr.status !== "closed-accepted"
-  ).length;
-  const acceptedUpstreamCount = MERGED_PRS.length - mergedPrsCount;
-  const totalRepos = uniqueRepos.length;
+  const { merged: mergedPrsCount, accepted: acceptedUpstreamCount, repositories: totalRepos } = OSS_COUNTS;
 
   const mergedRepos = useMemo(
     () =>

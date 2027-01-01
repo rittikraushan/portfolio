@@ -1,0 +1,38 @@
+name: Lighthouse audit
+on:
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Start production preview
+        run: |
+          npm run preview > /tmp/portfolio-preview.log 2>&1 &
+          for i in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/portfolio-preview.log
+          exit 1
+      - name: Audit mobile and desktop
+        run: |
+          mkdir -p lighthouse-reports
+          npx --yes lighthouse@13.9.1 http://127.0.0.1:4173/ --chrome-flags="--headless" --output=json --output-path=lighthouse-reports/mobile.json --only-categories=performance,accessibility,best-practices,seo
+          npx --yes lighthouse@13.9.1 http://127.0.0.1:4173/ --chrome-flags="--headless" --preset=desktop --output=json --output-path=lighthouse-reports/desktop.json --only-categories=performance,accessibility,best-practices,seo
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; for (const device of ["mobile","desktop"]) { const data=JSON.parse(readFileSync(`lighthouse-reports/${device}.json`,"utf8")); console.log(device,Object.fromEntries(Object.entries(data.categories).map(([k,v])=>[k,Math.round(v.score*100)]))); }'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: lighthouse-reports/

@@ -1,0 +1,1 @@
+# Known pages use their generated index.html files. Cloudflare Pages serves 404.html for unknown routes.

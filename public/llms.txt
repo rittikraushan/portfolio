@@ -1,0 +1,24 @@
+# Rittik Raushan
+
+> Open-source contributor (22 merged pull requests and 2 fixes accepted through other pull requests across 16 repositories), Python & AI/ML developer, and B.Tech CSE (AI & ML) student at CGC University, Mohali, India.
+
+- Website: https://rittikraushan.xyz/
+- GitHub: https://github.com/rittikraushan
+- LinkedIn: https://linkedin.com/in/rittikraushan
+- Email: rittik.raushan21@gmail.com
+
+## Primary Pages
+- [Home](https://rittikraushan.xyz/): Identity, skills & tools, experience overview, featured projects, live GitHub contribution activity.
+- [Experience](https://rittikraushan.xyz/experience): Open-source contributor work and B.Tech CSE (AI & ML) education at CGC University, Mohali (2026–2030 Expected).
+- [Merged Pull Requests](https://rittikraushan.xyz/open-source): 22 merged PRs and 2 fixes accepted through other pull requests across organizations including Google (Benchmark, OR-Tools, Google Labs), OpenCV, Pydantic, calibre, OpenSCAD, beetbox (beets), and LangBot.
+- [Courses & Certificates](https://rittikraushan.xyz/certificates): FutureSkills Prime / Nasscom Exploratory Data Analysis (Gold, 93/100, NSQF Level 5), Infosys Springboard (Introduction to Data Science, Next Gen Technologies), Jio Institute AI Foundation Course.
+- [Projects](https://rittikraushan.xyz/projects): GitHub DevTools, GaanaBazaar, and Personal Portfolio.
+
+## Key Software Projects
+- **GitHub DevTools** (https://github-devtools.vercel.app | https://github.com/rittikraushan/github-devtools): Live GitHub profile stats, UTC contribution streaks, 365-day heatmap, PR health scores, side-by-side user comparisons, PNG/SVG contribution receipts, and dynamic README SVG embed cards built with Next.js 16, React 19, TypeScript 5, Tailwind CSS v4, and GitHub REST & GraphQL APIs.
+- **GaanaBazaar** (https://gaanabazaar.vercel.app/ | https://github.com/rittikraushan/GaanaBazaar): Music streaming web app with themed playlists, shuffle, sleep timer, and installable web app support, built with JavaScript, HTML, CSS, YouTube IFrame API, and Supabase.
+- **Personal Portfolio** (https://rittikraushan.xyz/): Responsive developer portfolio with light and dark themes, live GitHub activity, accessible navigation, and automated tests, built with React, TypeScript, Vite, and Tailwind CSS.
+
+## Core Skills & Tools
+- **Languages & ML/DS:** Python, C, C++, JavaScript, HTML, CSS, FastAPI, Pydantic, NumPy, Pandas, SciPy, Matplotlib, Seaborn, Scikit-learn, TensorFlow, PyTorch, Hugging Face, OpenCV.
+- **Tools & Platforms:** Git, GitHub, GitHub Actions, Docker, Kubernetes, Vercel, Supabase, Jupyter Notebook, VS Code, Cursor, GitHub Copilot, Claude Code, Codex, Antigravity.

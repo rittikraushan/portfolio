@@ -1,0 +1,16 @@
+{
+  "name": "Rittik Raushan — Developer Portfolio",
+  "short_name": "Rittik Raushan",
+  "description": "Open-source contributor, Python & AI/ML developer, and B.Tech CSE (AI & ML) student building developer tools and web applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/images/avatar/profile.jpg",
+      "sizes": "256x256",
+      "type": "image/jpeg"
+    }
+  ]
+}

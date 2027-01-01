@@ -94,7 +94,17 @@ test('production preview serves route HTML, real 404 and security headers', asyn
     for (const route of Object.keys(routes)) {
       const response = await fetch(base + route);
       assert.equal(response.status,200);
-      assert.match(response.headers.get('content-security-policy'), /frame-ancestors 'none'/);
+      const policy = Object.fromEntries(response.headers.get('content-security-policy').split(';').map(directive => {
+        const [name, ...sources] = directive.trim().split(/\s+/);
+        return [name, sources];
+      }));
+      assert.deepEqual(policy['script-src'], ["'self'", 'https://static.cloudflareinsights.com']);
+      assert.deepEqual(policy['connect-src'], ["'self'", 'https://github-contributions-api.jogruber.de', 'https://cloudflareinsights.com']);
+      assert.deepEqual(policy['default-src'], ["'self'"]);
+      assert.deepEqual(policy['frame-ancestors'], ["'none'"]);
+      assert.deepEqual(policy['object-src'], ["'none'"]);
+      assert.deepEqual(policy['base-uri'], ["'self'"]);
+      assert.deepEqual(policy['form-action'], ["'self'"]);
       assert.equal(response.headers.get('x-content-type-options'),'nosniff');
     }
     const missing = await fetch(base + '/missing-page');

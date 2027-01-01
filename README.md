@@ -104,11 +104,11 @@ The build generates complete HTML for `/`, `/experience`, `/projects`, `/certifi
 | :--- | :--- | :--- |
 | [Portfolio CI](.github/workflows/ci.yml) | Push, pull request | Lint, production build, and regression tests |
 | [Lighthouse audit](.github/workflows/lighthouse.yml) | Pull request, manual | Mobile and desktop audit reports |
-| [Update Repository Stars](.github/workflows/update-stars.yml) | `15 0 */2 * *`, manual | Refresh `public/stars.json` |
-| [Update GitHub Contributions](.github/workflows/update-contributions.yml) | Every six hours at minute 37 UTC, manual | Refresh `public/contributions.json` |
+| [Update Repository Stars](.github/workflows/update-stars.yml) | Odd-numbered dates at 00:15 UTC (05:45 IST), manual | Refresh `public/stars.json` |
+| [Update GitHub Contributions](.github/workflows/update-contributions.yml) | Daily at 00:45 UTC (06:15 IST), manual | Refresh `public/contributions.json` |
 | [Dependabot](.github/dependabot.yml) | Weekly | npm and GitHub Actions dependency updates |
 
-Both snapshot workflows commit changes only when their data changes. Write access is scoped to the respective job; no separate personal access token is required. Repository policies and branch protection must permit the intended bot commits. Verify that automated updates also trigger a Cloudflare deployment.
+Both snapshot workflows commit only when their data changes, queue behind each other on the same branch, and rebase before each of up to three push attempts. Write access is scoped to the respective job; no separate personal access token is required. Repository policies and branch protection must permit the intended bot commits. Verify that automated updates also trigger a Cloudflare deployment.
 
 The contribution chart and GitHub preview share a one-hour browser cache and a validated 365-day snapshot. If the live API is unavailable, they show the newest valid cached or saved data with its original timestamp. Failed snapshot updates retain the previous valid file.
 

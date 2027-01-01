@@ -3,6 +3,36 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createPreviewServer } from './preview-production.mjs';
 const routes = {'/':'Rittik Raushan','/projects':'All Projects','/experience':'All Experience','/certificates':'All Courses &amp; Certificates','/open-source':'Open Source Pull Requests'};
+
+// A conservative check of our generated HTML, not a sanitizer for arbitrary HTML.
+function unexpectedScriptTags(html) {
+  const bundlePrefix = '<script type="module" crossorigin src="/assets/index-';
+  const bundleSuffix = '.js">';
+  const openingTags = Array.from(html.matchAll(/<script(?=[\t\n\f\r />])[^>]*>/gi), match => match[0]);
+  return openingTags.filter(tag => {
+    const isBundle = tag.startsWith(bundlePrefix) && tag.endsWith(bundleSuffix) &&
+      /^[\w-]+$/.test(tag.slice(bundlePrefix.length, -bundleSuffix.length));
+    return tag !== '<script src="/theme-init.js">' &&
+      tag !== '<script id="route-jsonld" type="application/ld+json">' && !isBundle;
+  });
+}
+
+test('generated script guard detects unexpected script tags regardless of case, whitespace or attributes', () => {
+  const expected = [
+    '<script src="/theme-init.js"></script>',
+    '<script id="route-jsonld" type="application/ld+json">{}</script>',
+    '<script type="module" crossorigin src="/assets/index-Abc_123.js"></script>',
+  ];
+  assert.deepEqual(unexpectedScriptTags(expected.join('\n')), []);
+  for (const tag of [
+    '<script>', '<SCRIPT>', '<ScRiPt >', '<script\n>', '<script/>',
+    '<script type="module">', '<script nonce="example">',
+    '<script src="/unexpected.js">',
+    '<script type="application/ld+json">',
+  ]) {
+    assert.deepEqual(unexpectedScriptTags(expected.join('\n') + tag + '</script>'), [tag]);
+  }
+});
 test('hero clock uses local timezone and daylight saving instead of fixed IST', async () => {
   const { formatLocalTime } = await import('../src/utils/localTime.ts');
   const previous = process.env.TZ;
@@ -77,7 +107,7 @@ test('all five routes expose complete unique static HTML, canonical and JSON-LD'
     assert.equal((html.match(/<h1\b/g)||[]).length,1);
     assert.ok(html.includes(`href="https://rittikraushan.xyz${route}"`));
     assert.equal((html.match(/type="application\/ld\+json"/g)||[]).length, 1);
-    assert.ok(!/<script>/.test(html), `Unexpected executable inline script in ${route}`);
+    assert.deepEqual(unexpectedScriptTags(html), [], `Unexpected script tag in ${route}`);
     assert.doesNotMatch(html, /<div hidden id="S:/);
     assert.match(html, /href="\/open-source"/);
     assert.match(html, /id="main-content"/);

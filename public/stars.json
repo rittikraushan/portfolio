@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2027-01-01",
   "stars": {
-    "Fei-Craft/DS-Bot": 11117,
-    "beetbox/beets": 16137,
-    "debpalash/VoiceStudio": 137087,
-    "dmoliveira/scikit-learn-in-rust": 109,
-    "google-labs-code/stitch-skills": 19122,
+    "Fei-Craft/DS-Bot": 11242,
+    "beetbox/beets": 16159,
+    "debpalash/VoiceStudio": 138941,
+    "dmoliveira/scikit-learn-in-rust": 111,
+    "google-labs-code/stitch-skills": 19240,
     "google/benchmark": 10595,
-    "google/or-tools": 16417,
-    "kovidgoyal/calibre": 26895,
-    "langbot-app/LangBot": 27670,
-    "nishant-Tiwari24/notype": 406,
-    "opencv/opencv": 92234,
-    "openscad/openscad": 11042,
-    "pydantic/pydantic": 30527,
-    "rokartur/rscode": 16703,
-    "tiann/iDroid": 22611,
-    "udaysharmadev/Gravitas": 1324
+    "google/or-tools": 17057,
+    "kovidgoyal/calibre": 26929,
+    "langbot-app/LangBot": 28327,
+    "nishant-Tiwari24/notype": 425,
+    "opencv/opencv": 92415,
+    "openscad/openscad": 11092,
+    "pydantic/pydantic": 30589,
+    "rokartur/rscode": 17313,
+    "tiann/iDroid": 25041,
+    "udaysharmadev/Gravitas": 1328
   }
 }

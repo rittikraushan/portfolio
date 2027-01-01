@@ -98,6 +98,8 @@ The portfolio is hosted on Cloudflare Pages. Use the repository's production bra
 
 The build generates complete HTML for `/`, `/experience`, `/projects`, `/certificates`, and `/open-source`, plus `404.html` for missing routes. After deployment, verify the live security headers, HTTP 404 response, and production navigation.
 
+Cloudflare Web Analytics is enabled through the Pages dashboard. The security policy in `public/_headers` permits the analytics script and reporting origins; no manually embedded tracking script is needed.
+
 ## Automation
 
 | Workflow | Trigger | Purpose |

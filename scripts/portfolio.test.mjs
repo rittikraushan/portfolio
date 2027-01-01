@@ -101,11 +101,17 @@ test('production preview serves route HTML, real 404 and security headers', asyn
       assert.deepEqual(policy['script-src'], ["'self'", 'https://static.cloudflareinsights.com']);
       assert.deepEqual(policy['connect-src'], ["'self'", 'https://github-contributions-api.jogruber.de', 'https://cloudflareinsights.com']);
       assert.deepEqual(policy['default-src'], ["'self'"]);
+      assert.deepEqual(policy['style-src'], ["'self'", "'unsafe-inline'"]);
+      assert.deepEqual(policy['font-src'], ["'self'"]);
+      assert.deepEqual(policy['img-src'], ["'self'", 'data:', 'https://github.com', 'https://avatars.githubusercontent.com']);
       assert.deepEqual(policy['frame-ancestors'], ["'none'"]);
       assert.deepEqual(policy['object-src'], ["'none'"]);
       assert.deepEqual(policy['base-uri'], ["'self'"]);
       assert.deepEqual(policy['form-action'], ["'self'"]);
       assert.equal(response.headers.get('x-content-type-options'),'nosniff');
+      assert.equal(response.headers.get('x-frame-options'),'DENY');
+      assert.equal(response.headers.get('referrer-policy'),'strict-origin-when-cross-origin');
+      assert.equal(response.headers.get('permissions-policy'),'camera=(), microphone=(), geolocation=(), payment=()');
     }
     const missing = await fetch(base + '/missing-page');
     assert.equal(missing.status,404);
